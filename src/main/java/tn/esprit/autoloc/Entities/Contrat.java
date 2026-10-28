@@ -6,6 +6,8 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import java.util.ArrayList;
 
 @Entity
 @Getter
@@ -32,5 +34,6 @@ public class Contrat {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
-    private List<Paiement> paiements;
+    @JsonManagedReference("contrat-paiements")
+    private List<Paiement> paiements = new ArrayList<>();
 }

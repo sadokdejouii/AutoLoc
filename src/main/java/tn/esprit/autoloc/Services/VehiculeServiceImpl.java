@@ -15,9 +15,12 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     public Vehicule create(Vehicule entite) {
-        if (entite.getIdVehicule() != 0) {
-            throw new IllegalArgumentException("Nouveau Vehicule : identifiant deja renseigne");
+        if (entite.getIdVehicule() != null) {
+            throw new IllegalArgumentException(
+                    "Nouveau Vehicule : identifiant deja renseigne"
+            );
         }
+
         verifier(entite);
         return vehiculeRepository.save(entite);
     }

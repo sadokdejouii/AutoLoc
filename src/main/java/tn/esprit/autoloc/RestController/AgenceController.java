@@ -1,0 +1,106 @@
+package tn.esprit.autoloc.RestController;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+
+import tn.esprit.autoloc.Entities.Agence;
+import tn.esprit.autoloc.Services.IAgenceService;
+
+import java.util.List;
+
+@Tag(
+        name = "Agences",
+        description = "Gestion des agences AutoLoc"
+)
+@RestController
+@RequestMapping("/agences")
+@RequiredArgsConstructor
+public class AgenceController {
+
+    private final IAgenceService agenceService;
+
+    // 1. Lister toutes les agences
+    @Operation(summary = "Lister toutes les agences")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Liste des agences récupérée"
+    )
+    @GetMapping
+    public List<Agence> findAll() {
+        return agenceService.findAll();
+    }
+
+    // 2. Consulter une agence par son identifiant
+    @Operation(summary = "Consulter une agence par son identifiant")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Agence trouvée"
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Agence introuvable"
+    )
+    @GetMapping("/{id}")
+    public Agence findById(@PathVariable Long id) {
+        return agenceService.findById(id);
+    }
+
+    // 3. Créer une nouvelle agence
+    @Operation(summary = "Créer une nouvelle agence")
+    @ApiResponse(
+            responseCode = "201",
+            description = "Agence créée"
+    )
+    @ApiResponse(
+            responseCode = "400",
+            description = "Données invalides"
+    )
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Agence create(@RequestBody Agence agence) {
+        return agenceService.create(agence);
+    }
+
+    // 4. Modifier une agence existante
+    @Operation(summary = "Modifier une agence existante")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Agence modifiée"
+    )
+    @ApiResponse(
+            responseCode = "400",
+            description = "Données invalides"
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Agence introuvable"
+    )
+    @PutMapping("/{id}")
+    public Agence update(
+            @PathVariable Long id,
+            @RequestBody Agence agence) {
+
+        return agenceService.update(id, agence);
+    }
+
+    // 5. Supprimer une agence
+    @Operation(summary = "Supprimer une agence")
+    @ApiResponse(
+            responseCode = "204",
+            description = "Agence supprimée"
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Agence introuvable"
+    )
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable Long id) {
+        agenceService.deleteById(id);
+    }
+}

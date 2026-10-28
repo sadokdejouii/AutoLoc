@@ -16,9 +16,20 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public Contrat create(Contrat entite) {
         if (entite.getIdContrat() != null) {
-            throw new IllegalArgumentException("Nouveau Contrat : identifiant deja renseigne");
+            throw new IllegalArgumentException(
+                    "Nouveau Contrat : identifiant deja renseigne"
+            );
         }
+
         verifier(entite);
+
+        // Associer chaque paiement au contrat
+        if (entite.getPaiements() != null) {
+            entite.getPaiements().forEach(paiement ->
+                    paiement.setContrat(entite)
+            );
+        }
+
         return contratRepository.save(entite);
     }
 
