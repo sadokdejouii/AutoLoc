@@ -5,6 +5,8 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.ArrayList;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Getter
@@ -34,6 +36,7 @@ public class Vehicule {
     // Plusieurs Vehicules -> 1 Agence
     @ManyToOne
     @JoinColumn(name = "agence_id")
+    @JsonIgnoreProperties({"vehicules", "employes"})
     private Agence agence;
 
 
@@ -54,5 +57,6 @@ public class Vehicule {
             joinColumns = @JoinColumn(name = "vehicule_id"),
             inverseJoinColumns = @JoinColumn(name = "equipement_id")
     )
-    private List<Equipement> equipements;
+    @JsonIgnoreProperties("vehicules")
+    private List<Equipement> equipements = new ArrayList<>();
 }

@@ -4,14 +4,18 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Employe;
+import tn.esprit.autoloc.Entities.Agence;
 import tn.esprit.autoloc.Exception.ResourceNotFoundException;
+import tn.esprit.autoloc.Repositories.IAgenceRepository;
 import tn.esprit.autoloc.Repositories.IEmployeRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class EmployeServiceImpl implements IEmployeService {
 
     private final IEmployeRepository employeRepository;
+    private final IAgenceRepository agenceRepository;
 
     @Override
     public Employe create(Employe entite) {
@@ -61,4 +65,34 @@ public class EmployeServiceImpl implements IEmployeService {
             throw new IllegalArgumentException("Employe : role obligatoire");
         }
     }
+
+
+
+    @Override
+    @Transactional
+    public Employe desaffecterEmploye(Long idEmploye) {
+        Employe employe = employeRepository.findById(idEmploye)
+                .orElseThrow(() -> new RuntimeException("Employé introuvable"));
+
+        employe.setAgence(null);
+
+        return employeRepository.save(employe);
+    }
+
+
+    @Override
+    @Transactional
+    public Employe affecterEmploye(Long idEmploye, Long idAgence) {
+
+        Employe employe = employeRepository.findById(idEmploye)
+                .orElseThrow(() -> new RuntimeException("Employé introuvable"));
+
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new RuntimeException("Agence introuvable"));
+
+        employe.setAgence(agence);
+
+        return employeRepository.save(employe);
+    }
+
 }

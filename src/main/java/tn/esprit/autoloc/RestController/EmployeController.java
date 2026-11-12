@@ -24,18 +24,19 @@ public class EmployeController {
 
     private final IEmployeService employeService;
 
+    // =========================
+    // CRUD
+    // =========================
+
     // 1. Lister tous les employés
     @Operation(summary = "Lister tous les employés")
-    @ApiResponse(
-            responseCode = "200",
-            description = "Liste des employés récupérée"
-    )
+    @ApiResponse(responseCode = "200", description = "Liste des employés récupérée")
     @GetMapping
     public List<Employe> findAll() {
         return employeService.findAll();
     }
 
-    // 2. Consulter un employé par son identifiant
+    // 2. Consulter un employé
     @Operation(summary = "Consulter un employé par son identifiant")
     @ApiResponse(responseCode = "200", description = "Employé trouvé")
     @ApiResponse(responseCode = "404", description = "Employé introuvable")
@@ -75,5 +76,33 @@ public class EmployeController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         employeService.deleteById(id);
+    }
+
+    // =========================
+    // AFFECTATION / DESAFFECTATION
+    // ManyToOne
+    // =========================
+
+    // 6. Désaffecter un employé de son agence
+    @Operation(summary = "Désaffecter un employé de son agence")
+    @ApiResponse(responseCode = "200", description = "Employé désaffecté")
+    @ApiResponse(responseCode = "404", description = "Employé introuvable")
+    @PutMapping("/desaffecter/{idEmploye}")
+    public Employe desaffecterEmploye(
+            @PathVariable Long idEmploye) {
+
+        return employeService.desaffecterEmploye(idEmploye);
+    }
+
+    // 7. Affecter un employé à une agence
+    @Operation(summary = "Affecter un employé à une agence")
+    @ApiResponse(responseCode = "200", description = "Employé affecté à l'agence")
+    @ApiResponse(responseCode = "404", description = "Employé ou agence introuvable")
+    @PutMapping("/affecter/{idEmploye}/{idAgence}")
+    public Employe affecterEmploye(
+            @PathVariable Long idEmploye,
+            @PathVariable Long idAgence) {
+
+        return employeService.affecterEmploye(idEmploye, idAgence);
     }
 }

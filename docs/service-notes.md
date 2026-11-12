@@ -51,14 +51,14 @@ Les services sont sans état afin de pouvoir être partagés entre plusieurs req
 **Règles métier implémentées :**
 
 - Agence : refuser un nom vide.
-- Employe : refuser un nom vide ou un rôle absent.
-- Vehicule : refuser un tarif journalier négatif.
-- Equipement : refuser un libellé vide.
-- Client : refuser un nom ou un e-mail vide.
-- Reservation : refuser une date de fin antérieure à la date de début.
-- Contrat : refuser un montant total négatif.
-- Paiement : autoriser uniquement `findById()` et `findAll()`.
-- Maintenance : refuser une date de fin antérieure à la date de début.
+  - Employe : refuser un nom vide ou un rôle absent.
+  - Vehicule : refuser un tarif journalier négatif.
+  - Equipement : refuser un libellé vide.
+  - Client : refuser un nom ou un e-mail vide.
+  - Reservation : refuser une date de fin antérieure à la date de début.
+  - Contrat : refuser un montant total négatif.
+  - Paiement : autoriser uniquement `findById()` et `findAll()`.
+  - Maintenance : refuser une date de fin antérieure à la date de début.
 
 ## C. Diagnostic des messages d'erreur du conteneur Spring
 
@@ -71,7 +71,7 @@ Spring ne trouve pas de bean de type `IContratService`.
 **Causes possibles :**
 
 1. L'annotation `@Service` manque sur `ContratServiceImpl`.
-2. La classe est placée en dehors des packages analysés par Spring.
+   2. La classe est placée en dehors des packages analysés par Spring.
 
 **Correction :**
 
@@ -176,12 +176,12 @@ Dans AutoLoc, cela est particulièrement important pour les paiements d'un contr
 **Différence entre `@Component` et `@Bean` :**
 
 - `@Component` permet la détection automatique d'une classe comme bean Spring.
-- `@Bean` permet de déclarer explicitement un bean à l'aide d'une méthode dans une classe de configuration.
+  - `@Bean` permet de déclarer explicitement un bean à l'aide d'une méthode dans une classe de configuration.
 
 **Différence entre `@Primary` et `@Qualifier` :**
 
 - `@Primary` indique le bean à privilégier par défaut lorsque plusieurs implémentations existent.
-- `@Qualifier` permet de choisir explicitement le bean à injecter.
+  - `@Qualifier` permet de choisir explicitement le bean à injecter.
 
 **Pourquoi IPaiementService n'expose-t-il pas create, update et delete ?**
 
