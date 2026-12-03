@@ -4,8 +4,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import tn.esprit.autoloc.Exception.ResourceNotFoundException;
 
 import java.time.LocalDateTime;
@@ -57,6 +59,24 @@ public class GlobalExceptionHandler {
         return construireReponse(HttpStatus.BAD_REQUEST,
                 "Corps de la requête illisible : JSON mal formé ou valeur invalide (enum, date, nombre)",
                 null);
+    }
+
+    // 400 : parametre de recherche obligatoire absent (ex. GET /vehicules/recherche/marque sans ?marque=)
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<Map<String, Object>> handleParametreManquant(
+            MissingServletRequestParameterException ex) {
+
+        return construireReponse(HttpStatus.BAD_REQUEST,
+                "Paramètre obligatoire manquant : " + ex.getParameterName(), null);
+    }
+
+    // 400 : parametre de mauvais type (ex. ?date=hier au lieu de 2026-12-10, ?tarif=abc)
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, Object>> handleMauvaisType(
+            MethodArgumentTypeMismatchException ex) {
+
+        return construireReponse(HttpStatus.BAD_REQUEST,
+                "Valeur invalide pour le paramètre '" + ex.getName() + "' : " + ex.getValue(), null);
     }
 
     // Format commun de toutes les reponses d'erreur de l'API

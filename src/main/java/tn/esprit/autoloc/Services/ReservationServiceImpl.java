@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.Services;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -57,5 +58,21 @@ public class ReservationServiceImpl implements IReservationService {
         if (entite.getDateDebut() != null && entite.getDateFin() != null && entite.getDateFin().isBefore(entite.getDateDebut())) {
             throw new IllegalArgumentException("Reservation : la date de fin precede la date de debut");
         }
+    }
+
+    // =========================
+    // KEYWORDS SPRING DATA JPA
+    // =========================
+
+    // Partie V - Scenario 14 : reservations qui commencent apres une date donnee
+    @Override
+    public List<Reservation> findByDateDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    // Partie V - Scenario 15 : reservations qui se terminent avant une date donnee
+    @Override
+    public List<Reservation> findByDateFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }

@@ -9,4 +9,8 @@ public interface IAgenceService {
     List<Agence> findAll();
     Agence update(Long id, Agence agence);
     void deleteById(Long id);
+
+    // Keywords Spring Data JPA
+    List<Agence> findByVille(String ville);              // 4
+    List<Agence> findByNomSeTerminantPar(String chaine); // 7
 }

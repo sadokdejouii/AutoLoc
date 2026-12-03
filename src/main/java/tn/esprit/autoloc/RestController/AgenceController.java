@@ -107,4 +107,24 @@ public class AgenceController {
     public void deleteById(@PathVariable Long id) {
         agenceService.deleteById(id);
     }
+
+    // =========================
+    // KEYWORDS SPRING DATA JPA
+    // =========================
+
+    // 6. Partie I - Scenario 4 : findByVille
+    @Operation(summary = "Keywords - S4 (Partie I) : agences situées dans une ville donnée (findByVille)")
+    @ApiResponse(responseCode = "200", description = "Liste des agences de cette ville")
+    @GetMapping("/recherche/ville")
+    public List<AgenceResponseDTO> findByVille(@RequestParam String ville) {
+        return agenceMapper.toDtoList(agenceService.findByVille(ville));
+    }
+
+    // 7. Partie II - Scenario 7 : findByNomEndingWith
+    @Operation(summary = "Keywords - S7 (Partie II) : agences dont le nom se termine par une chaîne (findByNomEndingWith)")
+    @ApiResponse(responseCode = "200", description = "Liste des agences dont le nom se termine par la chaîne")
+    @GetMapping("/recherche/nom-termine-par")
+    public List<AgenceResponseDTO> findByNomSeTerminantPar(@RequestParam String chaine) {
+        return agenceMapper.toDtoList(agenceService.findByNomSeTerminantPar(chaine));
+    }
 }

@@ -11,6 +11,8 @@ import tn.esprit.autoloc.DTO.MaintenanceRequestDTO;
 import tn.esprit.autoloc.DTO.MaintenanceResponseDTO;
 import tn.esprit.autoloc.Mappers.MaintenanceMapper;
 import tn.esprit.autoloc.Services.IMaintenanceService;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Maintenances", description = "Gestion des maintenances AutoLoc")
@@ -52,4 +54,19 @@ public class MaintenanceController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) { service.deleteById(id); }
+
+    // =========================
+    // KEYWORDS SPRING DATA JPA
+    // =========================
+
+    // Partie V - Scenario 16 : findByDateFinBetween
+    @Operation(summary = "Keywords - S16 (Partie V) : maintenances dont la date de fin est comprise entre deux dates (findByDateFinBetween)")
+    @ApiResponse(responseCode = "200", description = "Liste des maintenances terminées entre 'debut' et 'fin' (bornes incluses, format yyyy-MM-dd)")
+    @ApiResponse(responseCode = "400", description = "Date invalide ou 'fin' antérieure à 'debut'")
+    @GetMapping("/recherche/date-fin-entre")
+    public List<MaintenanceResponseDTO> findByDateFinEntre(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return mapper.toDtoList(service.findByDateFinEntre(debut, fin));
+    }
 }

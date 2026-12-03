@@ -59,4 +59,20 @@ public class AgenceServiceImpl implements IAgenceService {
             throw new IllegalArgumentException("Agence : nom obligatoire");
         }
     }
+
+    // =========================
+    // KEYWORDS SPRING DATA JPA
+    // =========================
+
+    // Partie I - Scenario 4 : agences situees dans une ville donnee
+    @Override
+    public List<Agence> findByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    // Partie II - Scenario 7 : agences dont le nom se termine par une chaine
+    @Override
+    public List<Agence> findByNomSeTerminantPar(String chaine) {
+        return agenceRepository.findByNomEndingWith(chaine);
+    }
 }

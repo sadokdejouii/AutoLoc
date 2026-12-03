@@ -12,6 +12,9 @@ import tn.esprit.autoloc.DTO.ReservationResponseDTO;
 import tn.esprit.autoloc.Mappers.ReservationMapper;
 import tn.esprit.autoloc.Services.IReservationService;
 import java.util.List;
+import java.time.LocalDate;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 @Tag(name = "Reservations", description = "Gestion des reservations AutoLoc")
 @RestController
@@ -52,4 +55,26 @@ public class ReservationController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) { service.deleteById(id); }
+
+    // =========================
+    // KEYWORDS SPRING DATA JPA
+    // =========================
+
+    // Partie V - Scenario 14 : findByDateDebutAfter
+    @Operation(summary = "Keywords - S14 (Partie V) : réservations dont la date de début est postérieure à une date (findByDateDebutAfter)")
+    @ApiResponse(responseCode = "200", description = "Liste des réservations qui commencent après la date (format yyyy-MM-dd)")
+    @GetMapping("/recherche/date-debut-apres")
+    public List<ReservationResponseDTO> findByDateDebutApres(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return mapper.toDtoList(service.findByDateDebutApres(date));
+    }
+
+    // Partie V - Scenario 15 : findByDateFinBefore
+    @Operation(summary = "Keywords - S15 (Partie V) : réservations dont la date de fin est antérieure à une date (findByDateFinBefore)")
+    @ApiResponse(responseCode = "200", description = "Liste des réservations qui se terminent avant la date (format yyyy-MM-dd)")
+    @GetMapping("/recherche/date-fin-avant")
+    public List<ReservationResponseDTO> findByDateFinAvant(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return mapper.toDtoList(service.findByDateFinAvant(date));
+    }
 }

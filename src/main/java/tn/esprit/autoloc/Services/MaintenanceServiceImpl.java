@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.Services;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -57,5 +58,18 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
         if (entite.getDateDebut() != null && entite.getDateFin() != null && entite.getDateFin().isBefore(entite.getDateDebut())) {
             throw new IllegalArgumentException("Maintenance : la date de fin precede la date de debut");
         }
+    }
+
+    // =========================
+    // KEYWORDS SPRING DATA JPA
+    // =========================
+
+    // Partie V - Scenario 16 : maintenances dont la date de fin est comprise entre deux dates
+    @Override
+    public List<Maintenance> findByDateFinEntre(LocalDate debut, LocalDate fin) {
+        if (fin.isBefore(debut)) {
+            throw new IllegalArgumentException("Recherche : la date 'fin' doit etre posterieure ou egale a la date 'debut'");
+        }
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

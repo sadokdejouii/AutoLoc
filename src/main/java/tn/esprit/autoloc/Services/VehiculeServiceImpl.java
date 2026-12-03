@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.Services;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -7,7 +8,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import tn.esprit.autoloc.Entities.Agence;
+import tn.esprit.autoloc.Entities.CategorieVehicule;
 import tn.esprit.autoloc.Entities.Equipement;
+import tn.esprit.autoloc.Entities.StatutVehicule;
 import tn.esprit.autoloc.Entities.Vehicule;
 
 import tn.esprit.autoloc.Exception.ResourceNotFoundException;
@@ -141,6 +144,88 @@ public class VehiculeServiceImpl implements IVehiculeService {
         );
 
         return vehiculeRepository.save(vehicule);
+    }
+
+    // =========================
+    // KEYWORDS SPRING DATA JPA
+    // =========================
+
+    // Partie I - Scenario 1 : vehicules d'une marque precise
+    @Override
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    // Partie I - Scenario 2 : vehicules d'une categorie donnee
+    @Override
+    public List<Vehicule> findByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    // Partie I - Scenario 3 : vehicules DISPONIBLES (regle metier : le statut est fixe ici)
+    @Override
+    public List<Vehicule> findDisponibles() {
+        return vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+    }
+
+    // Partie II - Scenario 5 : vehicules dont la marque contient une chaine
+    @Override
+    public List<Vehicule> findByMarqueContenant(String chaine) {
+        return vehiculeRepository.findByMarqueContaining(chaine);
+    }
+
+    // Partie II - Scenario 6 : vehicules dont le modele commence par une chaine
+    @Override
+    public List<Vehicule> findByModeleCommencantPar(String chaine) {
+        return vehiculeRepository.findByModelStartingWith(chaine);
+    }
+
+    // Partie III - Scenario 8 : vehicules dont le tarif est superieur a une valeur
+    @Override
+    public List<Vehicule> findByTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    // Partie III - Scenario 9 : vehicules dont le tarif est inferieur a une valeur
+    @Override
+    public List<Vehicule> findByTarifInferieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    // Partie III - Scenario 10 : vehicules dont le tarif est superieur ou egal a une valeur
+    @Override
+    public List<Vehicule> findByTarifSuperieurOuEgalA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    // Partie IV - Scenario 11 : vehicules DISPONIBLES d'une marque donnee
+    @Override
+    public List<Vehicule> findDisponiblesByMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    // Partie IV - Scenario 12 : vehicules d'une categorie OU d'une autre (SUV OU BERLINE)
+    @Override
+    public List<Vehicule> findByCategorieOu(CategorieVehicule categorie1, CategorieVehicule categorie2) {
+        return vehiculeRepository.findByCategorieOrCategorie(categorie1, categorie2);
+    }
+
+    // Partie IV - Scenario 13 : vehicules d'une marque ET dont le tarif est inferieur a une valeur
+    @Override
+    public List<Vehicule> findByMarqueEtTarifInferieurA(String marque, BigDecimal tarif) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    // Partie VI - Scenario 17 : vehicules DISPONIBLES tries par tarif croissant
+    @Override
+    public List<Vehicule> findDisponiblesTriesParTarif() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    // Partie VI - Scenario 18 : tous les vehicules tries par tarif decroissant
+    @Override
+    public List<Vehicule> findAllTriesParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 
     // =========================
