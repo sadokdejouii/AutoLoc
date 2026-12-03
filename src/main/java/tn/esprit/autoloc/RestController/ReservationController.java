@@ -6,7 +6,9 @@ import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import tn.esprit.autoloc.Entities.Reservation;
+import tn.esprit.autoloc.DTO.ReservationRequestDTO;
+import tn.esprit.autoloc.DTO.ReservationResponseDTO;
+import tn.esprit.autoloc.Mappers.ReservationMapper;
 import tn.esprit.autoloc.Services.IReservationService;
 import java.util.List;
 
@@ -16,31 +18,32 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ReservationController {
     private final IReservationService service;
+    private final ReservationMapper mapper;
 
     @Operation(summary = "Lister tous les reservations")
     @ApiResponse(responseCode = "200", description = "Liste récupérée")
     @GetMapping
-    public List<Reservation> findAll() { return service.findAll(); }
+    public List<ReservationResponseDTO> findAll() { return mapper.toDtoList(service.findAll()); }
 
     @Operation(summary = "Consulter par identifiant")
     @ApiResponse(responseCode = "200", description = "Élément trouvé")
     @ApiResponse(responseCode = "404", description = "Élément introuvable")
     @GetMapping("/{id}")
-    public Reservation findById(@PathVariable Long id) { return service.findById(id); }
+    public ReservationResponseDTO findById(@PathVariable Long id) { return mapper.toDto(service.findById(id)); }
 
     @Operation(summary = "Créer")
     @ApiResponse(responseCode = "201", description = "Élément créé")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Reservation create(@RequestBody Reservation body) { return service.create(body); }
+    public ReservationResponseDTO create(@RequestBody ReservationRequestDTO body) { return mapper.toDto(service.create(mapper.toEntity(body))); }
 
     @Operation(summary = "Modifier")
     @ApiResponse(responseCode = "200", description = "Élément modifié")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Élément introuvable")
     @PutMapping("/{id}")
-    public Reservation update(@PathVariable Long id, @RequestBody Reservation body) { return service.update(id, body); }
+    public ReservationResponseDTO update(@PathVariable Long id, @RequestBody ReservationRequestDTO body) { return mapper.toDto(service.update(id, mapper.toEntity(body))); }
 
     @Operation(summary = "Supprimer")
     @ApiResponse(responseCode = "204", description = "Élément supprimé")

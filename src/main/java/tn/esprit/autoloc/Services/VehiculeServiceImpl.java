@@ -20,9 +20,6 @@ import tn.esprit.autoloc.Repositories.IVehiculeRepository;
 @RequiredArgsConstructor
 public class VehiculeServiceImpl implements IVehiculeService {
 
-    private static final String VEHICULE_INTROUVABLE = "Véhicule introuvable";
-    private static final String EQUIPEMENT_INTROUVABLE = "Equipement introuvable";
-
     private final IVehiculeRepository vehiculeRepository;
     private final IAgenceRepository agenceRepository;
     private final IEquipementRepository equipementRepository;
@@ -97,11 +94,8 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Transactional
     public Vehicule affecterVehicule(Long idVehicule, Long idAgence) {
 
-        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new RuntimeException(VEHICULE_INTROUVABLE));
-
-        Agence agence = agenceRepository.findById(idAgence)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable"));
+        Vehicule vehicule = findById(idVehicule);
+        Agence agence = findAgence(idAgence);
 
         vehicule.setAgence(agence);
 
@@ -117,15 +111,8 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Transactional
     public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {
 
-        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new RuntimeException(VEHICULE_INTROUVABLE));
-
-        Equipement equipement = equipementRepository.findById(idEquipement)
-                .orElseThrow(() -> new RuntimeException(EQUIPEMENT_INTROUVABLE));
-
-        if (vehicule.getEquipements() == null) {
-            vehicule.setEquipements(new java.util.ArrayList<>());
-        }
+        Vehicule vehicule = findById(idVehicule);
+        Equipement equipement = findEquipement(idEquipement);
 
         boolean dejaAffecte = vehicule.getEquipements().stream()
                 .anyMatch(e -> e.getIdEquipement().equals(idEquipement));
@@ -146,18 +133,27 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Transactional
     public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
 
-        Vehicule vehicule = vehiculeRepository.findById(idVehicule)
-                .orElseThrow(() -> new RuntimeException(VEHICULE_INTROUVABLE));
+        Vehicule vehicule = findById(idVehicule);
+        findEquipement(idEquipement); // 404 si l'equipement n'existe pas
 
-        Equipement equipement = equipementRepository.findById(idEquipement)
-                .orElseThrow(() -> new RuntimeException(EQUIPEMENT_INTROUVABLE));
-
-        if (vehicule.getEquipements() != null) {
-            vehicule.getEquipements().removeIf(
-                    e -> e.getIdEquipement().equals(equipement.getIdEquipement())
-            );
-        }
+        vehicule.getEquipements().removeIf(
+                e -> e.getIdEquipement().equals(idEquipement)
+        );
 
         return vehiculeRepository.save(vehicule);
+    }
+
+    // =========================
+    // METHODES UTILITAIRES
+    // =========================
+
+    private Agence findAgence(Long idAgence) {
+        return agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", idAgence));
+    }
+
+    private Equipement findEquipement(Long idEquipement) {
+        return equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new ResourceNotFoundException("Equipement", idEquipement));
     }
 }

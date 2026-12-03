@@ -8,7 +8,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
-import tn.esprit.autoloc.Entities.Agence;
+import tn.esprit.autoloc.DTO.AgenceRequestDTO;
+import tn.esprit.autoloc.DTO.AgenceResponseDTO;
+import tn.esprit.autoloc.Mappers.AgenceMapper;
 import tn.esprit.autoloc.Services.IAgenceService;
 
 import java.util.List;
@@ -23,6 +25,7 @@ import java.util.List;
 public class AgenceController {
 
     private final IAgenceService agenceService;
+    private final AgenceMapper agenceMapper;
 
     // 1. Lister toutes les agences
     @Operation(summary = "Lister toutes les agences")
@@ -31,8 +34,8 @@ public class AgenceController {
             description = "Liste des agences récupérée"
     )
     @GetMapping
-    public List<Agence> findAll() {
-        return agenceService.findAll();
+    public List<AgenceResponseDTO> findAll() {
+        return agenceMapper.toDtoList(agenceService.findAll());
     }
 
     // 2. Consulter une agence par son identifiant
@@ -46,8 +49,8 @@ public class AgenceController {
             description = "Agence introuvable"
     )
     @GetMapping("/{id}")
-    public Agence findById(@PathVariable Long id) {
-        return agenceService.findById(id);
+    public AgenceResponseDTO findById(@PathVariable Long id) {
+        return agenceMapper.toDto(agenceService.findById(id));
     }
 
     // 3. Créer une nouvelle agence
@@ -62,8 +65,8 @@ public class AgenceController {
     )
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Agence create(@RequestBody Agence agence) {
-        return agenceService.create(agence);
+    public AgenceResponseDTO create(@RequestBody AgenceRequestDTO agence) {
+        return agenceMapper.toDto(agenceService.create(agenceMapper.toEntity(agence)));
     }
 
     // 4. Modifier une agence existante
@@ -81,11 +84,11 @@ public class AgenceController {
             description = "Agence introuvable"
     )
     @PutMapping("/{id}")
-    public Agence update(
+    public AgenceResponseDTO update(
             @PathVariable Long id,
-            @RequestBody Agence agence) {
+            @RequestBody AgenceRequestDTO agence) {
 
-        return agenceService.update(id, agence);
+        return agenceMapper.toDto(agenceService.update(id, agenceMapper.toEntity(agence)));
     }
 
     // 5. Supprimer une agence

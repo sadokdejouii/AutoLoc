@@ -6,7 +6,9 @@ import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import tn.esprit.autoloc.Entities.Client;
+import tn.esprit.autoloc.DTO.ClientRequestDTO;
+import tn.esprit.autoloc.DTO.ClientResponseDTO;
+import tn.esprit.autoloc.Mappers.ClientMapper;
 import tn.esprit.autoloc.Services.IClientService;
 import java.util.List;
 
@@ -16,31 +18,32 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ClientController {
     private final IClientService service;
+    private final ClientMapper mapper;
 
     @Operation(summary = "Lister tous les clients")
     @ApiResponse(responseCode = "200", description = "Liste récupérée")
     @GetMapping
-    public List<Client> findAll() { return service.findAll(); }
+    public List<ClientResponseDTO> findAll() { return mapper.toDtoList(service.findAll()); }
 
     @Operation(summary = "Consulter par identifiant")
     @ApiResponse(responseCode = "200", description = "Élément trouvé")
     @ApiResponse(responseCode = "404", description = "Élément introuvable")
     @GetMapping("/{id}")
-    public Client findById(@PathVariable Long id) { return service.findById(id); }
+    public ClientResponseDTO findById(@PathVariable Long id) { return mapper.toDto(service.findById(id)); }
 
     @Operation(summary = "Créer")
     @ApiResponse(responseCode = "201", description = "Élément créé")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Client create(@RequestBody Client body) { return service.create(body); }
+    public ClientResponseDTO create(@RequestBody ClientRequestDTO body) { return mapper.toDto(service.create(mapper.toEntity(body))); }
 
     @Operation(summary = "Modifier")
     @ApiResponse(responseCode = "200", description = "Élément modifié")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Élément introuvable")
     @PutMapping("/{id}")
-    public Client update(@PathVariable Long id, @RequestBody Client body) { return service.update(id, body); }
+    public ClientResponseDTO update(@PathVariable Long id, @RequestBody ClientRequestDTO body) { return mapper.toDto(service.update(id, mapper.toEntity(body))); }
 
     @Operation(summary = "Supprimer")
     @ApiResponse(responseCode = "204", description = "Élément supprimé")

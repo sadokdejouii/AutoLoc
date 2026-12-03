@@ -10,7 +10,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
-import tn.esprit.autoloc.Entities.Paiement;
+import tn.esprit.autoloc.DTO.PaiementResponseDTO;
+import tn.esprit.autoloc.Mappers.PaiementMapper;
 import tn.esprit.autoloc.Services.IPaiementService;
 
 import java.util.List;
@@ -25,6 +26,7 @@ import java.util.List;
 public class PaiementController {
 
     private final IPaiementService paiementService;
+    private final PaiementMapper paiementMapper;
 
     // 1. Lister tous les paiements
     @Operation(summary = "Lister tous les paiements")
@@ -33,8 +35,8 @@ public class PaiementController {
             description = "Liste des paiements récupérée"
     )
     @GetMapping
-    public List<Paiement> findAll() {
-        return paiementService.findAll();
+    public List<PaiementResponseDTO> findAll() {
+        return paiementMapper.toDtoList(paiementService.findAll());
     }
 
     // 2. Consulter un paiement par identifiant
@@ -48,7 +50,7 @@ public class PaiementController {
             description = "Paiement introuvable"
     )
     @GetMapping("/{id}")
-    public Paiement findById(@PathVariable Long id) {
-        return paiementService.findById(id);
+    public PaiementResponseDTO findById(@PathVariable Long id) {
+        return paiementMapper.toDto(paiementService.findById(id));
     }
 }

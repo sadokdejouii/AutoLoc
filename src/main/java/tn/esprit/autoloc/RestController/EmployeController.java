@@ -8,7 +8,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
-import tn.esprit.autoloc.Entities.Employe;
+import tn.esprit.autoloc.DTO.EmployeRequestDTO;
+import tn.esprit.autoloc.DTO.EmployeResponseDTO;
+import tn.esprit.autoloc.Mappers.EmployeMapper;
 import tn.esprit.autoloc.Services.IEmployeService;
 
 import java.util.List;
@@ -23,6 +25,7 @@ import java.util.List;
 public class EmployeController {
 
     private final IEmployeService employeService;
+    private final EmployeMapper employeMapper;
 
     // =========================
     // CRUD
@@ -32,8 +35,8 @@ public class EmployeController {
     @Operation(summary = "Lister tous les employés")
     @ApiResponse(responseCode = "200", description = "Liste des employés récupérée")
     @GetMapping
-    public List<Employe> findAll() {
-        return employeService.findAll();
+    public List<EmployeResponseDTO> findAll() {
+        return employeMapper.toDtoList(employeService.findAll());
     }
 
     // 2. Consulter un employé
@@ -41,8 +44,8 @@ public class EmployeController {
     @ApiResponse(responseCode = "200", description = "Employé trouvé")
     @ApiResponse(responseCode = "404", description = "Employé introuvable")
     @GetMapping("/{id}")
-    public Employe findById(@PathVariable Long id) {
-        return employeService.findById(id);
+    public EmployeResponseDTO findById(@PathVariable Long id) {
+        return employeMapper.toDto(employeService.findById(id));
     }
 
     // 3. Créer un employé
@@ -51,8 +54,8 @@ public class EmployeController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Employe create(@RequestBody Employe employe) {
-        return employeService.create(employe);
+    public EmployeResponseDTO create(@RequestBody EmployeRequestDTO employe) {
+        return employeMapper.toDto(employeService.create(employeMapper.toEntity(employe)));
     }
 
     // 4. Modifier un employé
@@ -61,11 +64,11 @@ public class EmployeController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Employé introuvable")
     @PutMapping("/{id}")
-    public Employe update(
+    public EmployeResponseDTO update(
             @PathVariable Long id,
-            @RequestBody Employe employe) {
+            @RequestBody EmployeRequestDTO employe) {
 
-        return employeService.update(id, employe);
+        return employeMapper.toDto(employeService.update(id, employeMapper.toEntity(employe)));
     }
 
     // 5. Supprimer un employé
@@ -88,10 +91,10 @@ public class EmployeController {
     @ApiResponse(responseCode = "200", description = "Employé désaffecté")
     @ApiResponse(responseCode = "404", description = "Employé introuvable")
     @PutMapping("/desaffecter/{idEmploye}")
-    public Employe desaffecterEmploye(
+    public EmployeResponseDTO desaffecterEmploye(
             @PathVariable Long idEmploye) {
 
-        return employeService.desaffecterEmploye(idEmploye);
+        return employeMapper.toDto(employeService.desaffecterEmploye(idEmploye));
     }
 
     // 7. Affecter un employé à une agence
@@ -99,10 +102,10 @@ public class EmployeController {
     @ApiResponse(responseCode = "200", description = "Employé affecté à l'agence")
     @ApiResponse(responseCode = "404", description = "Employé ou agence introuvable")
     @PutMapping("/affecter/{idEmploye}/{idAgence}")
-    public Employe affecterEmploye(
+    public EmployeResponseDTO affecterEmploye(
             @PathVariable Long idEmploye,
             @PathVariable Long idAgence) {
 
-        return employeService.affecterEmploye(idEmploye, idAgence);
+        return employeMapper.toDto(employeService.affecterEmploye(idEmploye, idAgence));
     }
 }

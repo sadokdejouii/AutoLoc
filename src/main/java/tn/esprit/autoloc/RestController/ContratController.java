@@ -8,7 +8,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
-import tn.esprit.autoloc.Entities.Contrat;
+import tn.esprit.autoloc.DTO.ContratRequestDTO;
+import tn.esprit.autoloc.DTO.ContratResponseDTO;
+import tn.esprit.autoloc.Mappers.ContratMapper;
 import tn.esprit.autoloc.Services.IContratService;
 
 import java.util.List;
@@ -23,6 +25,7 @@ import java.util.List;
 public class ContratController {
 
     private final IContratService contratService;
+    private final ContratMapper contratMapper;
 
     // 1. Lister tous les contrats
     @Operation(summary = "Lister tous les contrats")
@@ -31,8 +34,8 @@ public class ContratController {
             description = "Liste des contrats récupérée"
     )
     @GetMapping
-    public List<Contrat> findAll() {
-        return contratService.findAll();
+    public List<ContratResponseDTO> findAll() {
+        return contratMapper.toDtoList(contratService.findAll());
     }
 
     // 2. Consulter un contrat par son identifiant
@@ -46,8 +49,8 @@ public class ContratController {
             description = "Contrat introuvable"
     )
     @GetMapping("/{id}")
-    public Contrat findById(@PathVariable Long id) {
-        return contratService.findById(id);
+    public ContratResponseDTO findById(@PathVariable Long id) {
+        return contratMapper.toDto(contratService.findById(id));
     }
 
     // 3. Créer un nouveau contrat
@@ -62,8 +65,8 @@ public class ContratController {
     )
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Contrat create(@RequestBody Contrat contrat) {
-        return contratService.create(contrat);
+    public ContratResponseDTO create(@RequestBody ContratRequestDTO contrat) {
+        return contratMapper.toDto(contratService.create(contratMapper.toEntity(contrat)));
     }
 
     // 4. Modifier un contrat existant
@@ -81,11 +84,11 @@ public class ContratController {
             description = "Contrat introuvable"
     )
     @PutMapping("/{id}")
-    public Contrat update(
+    public ContratResponseDTO update(
             @PathVariable Long id,
-            @RequestBody Contrat contrat) {
+            @RequestBody ContratRequestDTO contrat) {
 
-        return contratService.update(id, contrat);
+        return contratMapper.toDto(contratService.update(id, contratMapper.toEntity(contrat)));
     }
 
     // 5. Supprimer un contrat

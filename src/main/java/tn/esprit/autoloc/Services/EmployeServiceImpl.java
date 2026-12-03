@@ -71,8 +71,7 @@ public class EmployeServiceImpl implements IEmployeService {
     @Override
     @Transactional
     public Employe desaffecterEmploye(Long idEmploye) {
-        Employe employe = employeRepository.findById(idEmploye)
-                .orElseThrow(() -> new RuntimeException("Employé introuvable"));
+        Employe employe = findById(idEmploye);
 
         employe.setAgence(null);
 
@@ -84,11 +83,10 @@ public class EmployeServiceImpl implements IEmployeService {
     @Transactional
     public Employe affecterEmploye(Long idEmploye, Long idAgence) {
 
-        Employe employe = employeRepository.findById(idEmploye)
-                .orElseThrow(() -> new RuntimeException("Employé introuvable"));
+        Employe employe = findById(idEmploye);
 
         Agence agence = agenceRepository.findById(idAgence)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", idAgence));
 
         employe.setAgence(agence);
 

@@ -8,7 +8,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
-import tn.esprit.autoloc.Entities.Vehicule;
+import tn.esprit.autoloc.DTO.VehiculeRequestDTO;
+import tn.esprit.autoloc.DTO.VehiculeResponseDTO;
+import tn.esprit.autoloc.Mappers.VehiculeMapper;
 import tn.esprit.autoloc.Services.IVehiculeService;
 
 import java.util.List;
@@ -23,6 +25,7 @@ import java.util.List;
 public class VehiculeController {
 
     private final IVehiculeService vehiculeService;
+    private final VehiculeMapper vehiculeMapper;
 
     // =========================
     // CRUD
@@ -32,8 +35,8 @@ public class VehiculeController {
     @Operation(summary = "Lister tous les véhicules")
     @ApiResponse(responseCode = "200", description = "Liste des véhicules récupérée")
     @GetMapping
-    public List<Vehicule> findAll() {
-        return vehiculeService.findAll();
+    public List<VehiculeResponseDTO> findAll() {
+        return vehiculeMapper.toDtoList(vehiculeService.findAll());
     }
 
     // 2. Consulter un véhicule
@@ -41,8 +44,8 @@ public class VehiculeController {
     @ApiResponse(responseCode = "200", description = "Véhicule trouvé")
     @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
     @GetMapping("/{id}")
-    public Vehicule findById(@PathVariable Long id) {
-        return vehiculeService.findById(id);
+    public VehiculeResponseDTO findById(@PathVariable Long id) {
+        return vehiculeMapper.toDto(vehiculeService.findById(id));
     }
 
     // 3. Créer un véhicule
@@ -51,8 +54,8 @@ public class VehiculeController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Vehicule create(@RequestBody Vehicule vehicule) {
-        return vehiculeService.create(vehicule);
+    public VehiculeResponseDTO create(@RequestBody VehiculeRequestDTO vehicule) {
+        return vehiculeMapper.toDto(vehiculeService.create(vehiculeMapper.toEntity(vehicule)));
     }
 
     // 4. Modifier un véhicule
@@ -61,11 +64,11 @@ public class VehiculeController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
     @PutMapping("/{id}")
-    public Vehicule update(
+    public VehiculeResponseDTO update(
             @PathVariable Long id,
-            @RequestBody Vehicule vehicule) {
+            @RequestBody VehiculeRequestDTO vehicule) {
 
-        return vehiculeService.update(id, vehicule);
+        return vehiculeMapper.toDto(vehiculeService.update(id, vehiculeMapper.toEntity(vehicule)));
     }
 
     // 5. Supprimer un véhicule
@@ -88,11 +91,11 @@ public class VehiculeController {
     @ApiResponse(responseCode = "200", description = "Véhicule affecté à l'agence")
     @ApiResponse(responseCode = "404", description = "Véhicule ou agence introuvable")
     @PutMapping("/affecter-agence/{idVehicule}/{idAgence}")
-    public Vehicule affecterVehicule(
+    public VehiculeResponseDTO affecterVehicule(
             @PathVariable Long idVehicule,
             @PathVariable Long idAgence) {
 
-        return vehiculeService.affecterVehicule(idVehicule, idAgence);
+        return vehiculeMapper.toDto(vehiculeService.affecterVehicule(idVehicule, idAgence));
     }
 
     // =========================
@@ -105,11 +108,11 @@ public class VehiculeController {
     @ApiResponse(responseCode = "200", description = "Equipement affecté au véhicule")
     @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable")
     @PutMapping("/affecter-equipement/{idVehicule}/{idEquipement}")
-    public Vehicule affecterEquipement(
+    public VehiculeResponseDTO affecterEquipement(
             @PathVariable Long idVehicule,
             @PathVariable Long idEquipement) {
 
-        return vehiculeService.affecterEquipement(idVehicule, idEquipement);
+        return vehiculeMapper.toDto(vehiculeService.affecterEquipement(idVehicule, idEquipement));
     }
 
     // =========================
@@ -122,10 +125,10 @@ public class VehiculeController {
     @ApiResponse(responseCode = "200", description = "Equipement désaffecté du véhicule")
     @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable")
     @PutMapping("/desaffecter-equipement/{idVehicule}/{idEquipement}")
-    public Vehicule desaffecterEquipement(
+    public VehiculeResponseDTO desaffecterEquipement(
             @PathVariable Long idVehicule,
             @PathVariable Long idEquipement) {
 
-        return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+        return vehiculeMapper.toDto(vehiculeService.desaffecterEquipement(idVehicule, idEquipement));
     }
 }
