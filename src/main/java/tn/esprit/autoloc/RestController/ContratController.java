@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.RestController;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -65,7 +66,7 @@ public class ContratController {
     )
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ContratResponseDTO create(@RequestBody ContratRequestDTO contrat) {
+    public ContratResponseDTO create(@Valid @RequestBody ContratRequestDTO contrat) {
         return contratMapper.toDto(contratService.create(contratMapper.toEntity(contrat)));
     }
 
@@ -86,7 +87,7 @@ public class ContratController {
     @PutMapping("/{id}")
     public ContratResponseDTO update(
             @PathVariable Long id,
-            @RequestBody ContratRequestDTO contrat) {
+            @Valid @RequestBody ContratRequestDTO contrat) {
 
         return contratMapper.toDto(contratService.update(id, contratMapper.toEntity(contrat)));
     }

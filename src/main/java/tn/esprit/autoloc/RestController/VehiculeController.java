@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.RestController;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -54,7 +55,7 @@ public class VehiculeController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public VehiculeResponseDTO create(@RequestBody VehiculeRequestDTO vehicule) {
+    public VehiculeResponseDTO create(@Valid @RequestBody VehiculeRequestDTO vehicule) {
         return vehiculeMapper.toDto(vehiculeService.create(vehiculeMapper.toEntity(vehicule)));
     }
 
@@ -66,7 +67,7 @@ public class VehiculeController {
     @PutMapping("/{id}")
     public VehiculeResponseDTO update(
             @PathVariable Long id,
-            @RequestBody VehiculeRequestDTO vehicule) {
+            @Valid @RequestBody VehiculeRequestDTO vehicule) {
 
         return vehiculeMapper.toDto(vehiculeService.update(id, vehiculeMapper.toEntity(vehicule)));
     }

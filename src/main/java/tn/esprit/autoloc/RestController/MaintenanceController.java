@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.RestController;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -36,14 +37,14 @@ public class MaintenanceController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public MaintenanceResponseDTO create(@RequestBody MaintenanceRequestDTO body) { return mapper.toDto(service.create(mapper.toEntity(body))); }
+    public MaintenanceResponseDTO create(@Valid @RequestBody MaintenanceRequestDTO body) { return mapper.toDto(service.create(mapper.toEntity(body))); }
 
     @Operation(summary = "Modifier")
     @ApiResponse(responseCode = "200", description = "Élément modifié")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Élément introuvable")
     @PutMapping("/{id}")
-    public MaintenanceResponseDTO update(@PathVariable Long id, @RequestBody MaintenanceRequestDTO body) { return mapper.toDto(service.update(id, mapper.toEntity(body))); }
+    public MaintenanceResponseDTO update(@PathVariable Long id, @Valid @RequestBody MaintenanceRequestDTO body) { return mapper.toDto(service.update(id, mapper.toEntity(body))); }
 
     @Operation(summary = "Supprimer")
     @ApiResponse(responseCode = "204", description = "Élément supprimé")

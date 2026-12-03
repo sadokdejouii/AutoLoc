@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.RestController;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -65,7 +66,7 @@ public class AgenceController {
     )
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AgenceResponseDTO create(@RequestBody AgenceRequestDTO agence) {
+    public AgenceResponseDTO create(@Valid @RequestBody AgenceRequestDTO agence) {
         return agenceMapper.toDto(agenceService.create(agenceMapper.toEntity(agence)));
     }
 
@@ -86,7 +87,7 @@ public class AgenceController {
     @PutMapping("/{id}")
     public AgenceResponseDTO update(
             @PathVariable Long id,
-            @RequestBody AgenceRequestDTO agence) {
+            @Valid @RequestBody AgenceRequestDTO agence) {
 
         return agenceMapper.toDto(agenceService.update(id, agenceMapper.toEntity(agence)));
     }
