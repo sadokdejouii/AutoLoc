@@ -75,4 +75,14 @@ public class AgenceServiceImpl implements IAgenceService {
     public List<Agence> findByNomSeTerminantPar(String chaine) {
         return agenceRepository.findByNomEndingWith(chaine);
     }
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // JPQL 3 : nombre de vehicules par agence -> [idAgence, nom, nombre]
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence();
+    }
 }

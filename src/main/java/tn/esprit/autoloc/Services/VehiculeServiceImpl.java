@@ -229,6 +229,19 @@ public class VehiculeServiceImpl implements IVehiculeService {
     }
 
     // =========================
+    // JPQL
+    // =========================
+
+    // JPQL 1 : vehicules d'une agence donnee (404 si l'agence n'existe pas)
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        if (!agenceRepository.existsById(idAgence)) {
+            throw new ResourceNotFoundException("Agence", idAgence);
+        }
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    // =========================
     // METHODES UTILITAIRES
     // =========================
 

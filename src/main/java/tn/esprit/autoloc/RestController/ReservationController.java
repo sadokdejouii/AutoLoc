@@ -77,4 +77,17 @@ public class ReservationController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return mapper.toDtoList(service.findByDateFinAvant(date));
     }
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // JPQL 2 : reservations d'un client donne
+    @Operation(summary = "JPQL 2 : réservations effectuées par un client (getReservationsByClient)")
+    @ApiResponse(responseCode = "200", description = "Liste des réservations du client (vide si aucune)")
+    @ApiResponse(responseCode = "404", description = "Client introuvable")
+    @GetMapping("/client/{idClient}")
+    public List<ReservationResponseDTO> getReservationsByClient(@PathVariable Long idClient) {
+        return mapper.toDtoList(service.getReservationsByClient(idClient));
+    }
 }

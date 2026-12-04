@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 import tn.esprit.autoloc.DTO.AgenceRequestDTO;
 import tn.esprit.autoloc.DTO.AgenceResponseDTO;
+import tn.esprit.autoloc.DTO.NombreVehiculesParAgenceDTO;
 import tn.esprit.autoloc.Mappers.AgenceMapper;
 import tn.esprit.autoloc.Services.IAgenceService;
 
@@ -126,5 +127,21 @@ public class AgenceController {
     @GetMapping("/recherche/nom-termine-par")
     public List<AgenceResponseDTO> findByNomSeTerminantPar(@RequestParam String chaine) {
         return agenceMapper.toDtoList(agenceService.findByNomSeTerminantPar(chaine));
+    }
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // 8. JPQL 3 : nombre de vehicules de chaque agence
+    @Operation(summary = "JPQL 3 : nombre de véhicules de chaque agence (countVehiculesByAgence)")
+    @ApiResponse(responseCode = "200", description = "Une ligne par agence, y compris les agences sans véhicule (0)")
+    @GetMapping("/stats/nombre-vehicules")
+    public List<NombreVehiculesParAgenceDTO> countVehiculesByAgence() {
+        // chaque ligne contient : identifiant de l agence, nom, nombre de vehicules
+        return agenceService.countVehiculesByAgence().stream()
+                .map(ligne -> new NombreVehiculesParAgenceDTO(
+                        (Long) ligne[0], (String) ligne[1], (Long) ligne[2]))
+                .toList();
     }
 }

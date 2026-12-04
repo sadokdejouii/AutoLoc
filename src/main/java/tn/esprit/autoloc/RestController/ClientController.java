@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import tn.esprit.autoloc.DTO.ClientRequestDTO;
 import tn.esprit.autoloc.DTO.ClientResponseDTO;
+import tn.esprit.autoloc.DTO.NombreReservationsParClientDTO;
 import tn.esprit.autoloc.Mappers.ClientMapper;
 import tn.esprit.autoloc.Services.IClientService;
 import java.util.List;
@@ -52,4 +53,20 @@ public class ClientController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) { service.deleteById(id); }
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // JPQL 4 : nombre de reservations de chaque client
+    @Operation(summary = "JPQL 4 : nombre de réservations effectuées par chaque client (countReservationsByClient)")
+    @ApiResponse(responseCode = "200", description = "Une ligne par client, y compris les clients sans réservation (0)")
+    @GetMapping("/stats/nombre-reservations")
+    public List<NombreReservationsParClientDTO> countReservationsByClient() {
+        // chaque ligne contient : identifiant du client, nom, prenom, nombre de reservations
+        return service.countReservationsByClient().stream()
+                .map(ligne -> new NombreReservationsParClientDTO(
+                        (Long) ligne[0], (String) ligne[1], (String) ligne[2], (Long) ligne[3]))
+                .toList();
+    }
 }

@@ -9,6 +9,9 @@ import tn.esprit.autoloc.Entities.CategorieVehicule;
 import tn.esprit.autoloc.Entities.StatutVehicule;
 import tn.esprit.autoloc.Entities.Vehicule;
 
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 public interface IVehiculeRepository
         extends JpaRepository<Vehicule, Long> {
 
@@ -77,4 +80,12 @@ public interface IVehiculeRepository
     // Scenario 18 : tous les vehicules tries par tarif decroissant
     // SELECT v FROM Vehicule v ORDER BY v.tarifJournalier DESC
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // JPQL 1 : vehicules d'une agence donnee
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

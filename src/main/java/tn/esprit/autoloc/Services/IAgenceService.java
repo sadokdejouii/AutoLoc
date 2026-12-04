@@ -13,4 +13,7 @@ public interface IAgenceService {
     // Keywords Spring Data JPA
     List<Agence> findByVille(String ville);              // 4
     List<Agence> findByNomSeTerminantPar(String chaine); // 7
+
+    // JPQL
+    List<Object[]> countVehiculesByAgence();
 }

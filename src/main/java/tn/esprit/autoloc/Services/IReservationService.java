@@ -15,4 +15,7 @@ public interface IReservationService {
     // Keywords Spring Data JPA
     List<Reservation> findByDateDebutApres(LocalDate date);   // 14
     List<Reservation> findByDateFinAvant(LocalDate date);     // 15
+
+    // JPQL
+    List<Reservation> getReservationsByClient(Long idClient);
 }

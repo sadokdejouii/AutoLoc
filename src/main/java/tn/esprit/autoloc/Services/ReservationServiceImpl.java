@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Reservation;
 import tn.esprit.autoloc.Exception.ResourceNotFoundException;
+import tn.esprit.autoloc.Repositories.IClientRepository;
 import tn.esprit.autoloc.Repositories.IReservationRepository;
 
 @Service
@@ -13,6 +14,7 @@ import tn.esprit.autoloc.Repositories.IReservationRepository;
 public class ReservationServiceImpl implements IReservationService {
 
     private final IReservationRepository reservationRepository;
+    private final IClientRepository clientRepository;
 
     @Override
     public Reservation create(Reservation entite) {
@@ -74,5 +76,18 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public List<Reservation> findByDateFinAvant(LocalDate date) {
         return reservationRepository.findByDateFinBefore(date);
+    }
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // JPQL 2 : reservations d'un client donne (404 si le client n'existe pas)
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        if (!clientRepository.existsById(idClient)) {
+            throw new ResourceNotFoundException("Client", idClient);
+        }
+        return reservationRepository.getReservationsByClient(idClient);
     }
 }

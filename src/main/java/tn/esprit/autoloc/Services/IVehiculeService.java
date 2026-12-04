@@ -31,4 +31,7 @@ public interface IVehiculeService {
     List<Vehicule> findByMarqueEtTarifInferieurA(String marque, BigDecimal tarif); // 13
     List<Vehicule> findDisponiblesTriesParTarif();                                  // 17
     List<Vehicule> findAllTriesParTarifDecroissant();                               // 18
+    
+    // JPQL
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
 }

@@ -64,4 +64,14 @@ public class ClientServiceImpl implements IClientService {
             throw new IllegalArgumentException("Client : email obligatoire");
         }
     }
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // JPQL 4 : nombre de reservations par client -> [idClient, nom, prenom, nombre]
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return clientRepository.countReservationsByClient();
+    }
 }

@@ -7,6 +7,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import tn.esprit.autoloc.Entities.Reservation;
 
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 public interface IReservationRepository extends JpaRepository<Reservation, Long> {
 
     // =========================
@@ -20,4 +23,12 @@ public interface IReservationRepository extends JpaRepository<Reservation, Long>
     // Partie V - Scenario 15 : reservations dont la date de fin est anterieure a une date donnee
     // SELECT r FROM Reservation r WHERE r.dateFin < :date
     List<Reservation> findByDateFinBefore(LocalDate date);
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // JPQL 2 : reservations d'un client donne
+    @Query("SELECT r FROM Reservation r WHERE r.client.idClient = :idClient")
+    List<Reservation> getReservationsByClient(@Param("idClient") Long idClient);
 }

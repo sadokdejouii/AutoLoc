@@ -251,4 +251,17 @@ public class VehiculeController {
     public List<VehiculeResponseDTO> findAllTriesParTarifDecroissant() {
         return vehiculeMapper.toDtoList(vehiculeService.findAllTriesParTarifDecroissant());
     }
+
+    // =========================
+    // JPQL
+    // =========================
+
+    // 22. JPQL 1 : vehicules d'une agence donnee
+    @Operation(summary = "JPQL 1 : véhicules appartenant à une agence donnée (getVehiculesByAgence)")
+    @ApiResponse(responseCode = "200", description = "Liste des véhicules de l'agence (vide si l'agence n'a aucun véhicule)")
+    @ApiResponse(responseCode = "404", description = "Agence introuvable")
+    @GetMapping("/agence/{idAgence}")
+    public List<VehiculeResponseDTO> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeMapper.toDtoList(vehiculeService.getVehiculesByAgence(idAgence));
+    }
 }
