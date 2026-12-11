@@ -10,6 +10,7 @@ public interface IVehiculeService {
     Vehicule create(Vehicule vehicule);
     Vehicule findById(Long id);
     List<Vehicule> findAll();
+    long count();   // SELECT COUNT(*) : evite findAll().size() (chapitre Qualite)
     Vehicule update(Long id, Vehicule vehicule);
     void deleteById(Long id);
 

@@ -9,6 +9,7 @@ public interface IReservationService {
     Reservation create(Reservation reservation);
     Reservation findById(Long id);
     List<Reservation> findAll();
+    long count();   // SELECT COUNT(*) : evite findAll().size() (chapitre Qualite)
     Reservation update(Long id, Reservation reservation);
     void deleteById(Long id);
 

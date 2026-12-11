@@ -37,6 +37,11 @@ public class ReservationServiceImpl implements IReservationService {
     }
 
     @Override
+    public long count() {
+        return reservationRepository.count();
+    }
+
+    @Override
     public Reservation update(Long id, Reservation entite) {
         Reservation existant = findById(id);
         verifier(entite);

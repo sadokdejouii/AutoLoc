@@ -55,6 +55,11 @@ public class VehiculeServiceImpl implements IVehiculeService {
     }
 
     @Override
+    public long count() {
+        return vehiculeRepository.count();
+    }
+
+    @Override
     public Vehicule update(Long id, Vehicule entite) {
         Vehicule existant = findById(id);
 

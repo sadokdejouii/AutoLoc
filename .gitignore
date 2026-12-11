@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Resultats JMeter (regeneres a chaque test de charge)
+jmeter/resultats-*/

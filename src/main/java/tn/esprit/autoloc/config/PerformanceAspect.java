@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
@@ -15,7 +16,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class PerformanceAspect {
 
-    private static final long SEUIL_LENT_MS = 1000;
+    // seuil externalise dans application.properties (autoloc.performance.seuil-lent-ms)
+    @Value("${autoloc.performance.seuil-lent-ms:1000}")
+    private long seuilLentMs;
 
     // @Around : enveloppe la methode -> chrono avant, proceed(), chrono apres
     @Around("execution(* tn.esprit.autoloc.Services.*.*(..))")
@@ -25,8 +28,8 @@ public class PerformanceAspect {
         long elapsedTime = System.currentTimeMillis() - start;
 
         String name = pjp.getSignature().getName();
-        if (elapsedTime > SEUIL_LENT_MS) {
-            log.warn("Methode LENTE : {} a pris {} milliseconds (seuil {} ms)", name, elapsedTime, SEUIL_LENT_MS);
+        if (elapsedTime > seuilLentMs) {
+            log.warn("Methode LENTE : {} a pris {} milliseconds (seuil {} ms)", name, elapsedTime, seuilLentMs);
         } else {
             log.info("Method execution time : {} -> {} milliseconds.", name, elapsedTime);
         }
